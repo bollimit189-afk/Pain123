@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ការរំលឹកអនុស្សាវរីយ៍ និងពាក្យសុំទោស</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+            background: #fffaf0; /* ពណ៌គ្រាប់ធញ្ញជាតិស្រាល */
+        }
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .video-container {
+            position: relative;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(184, 134, 11, 0.2);
+            background: #000;
+        }
+        video {
+            width: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body class="selection:bg-orange-100">
+
+    <div class="max-w-md mx-auto px-4 py-8 fade-in">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-10">
+            <div class="inline-block p-3 bg-white rounded-full shadow-sm mb-4 border border-orange-200">
+                <span class="text-3xl">🥹</span>
+            </div>
+            <h1 class="text-2xl font-semibold text-orange-700 mb-2">ពាក្យពិតចេញពីចិត្តលោកបង</h1>
+            <p class="text-gray-500 text-sm">ផ្ញើជូន និច​ ជាមនុស្សមានអារម្មល្អជាមួយ</p>
+        </header>
+
+        <!-- Message Card -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-orange-100 mb-8 leading-relaxed">
+            <p class="text-gray-700">
+                "និច... លោកបងពិតជាមានចិត្តមិនល្អឡើយ ដែលបានធ្វើឱ្យមនុស្សយល់ចិត្តដូចជា និច ត្រូវស្រក់ទឹកភ្នែក និងឈឺចាប់ដោយសារតែទង្វើរបស់លោកបង។ ទឹកភ្នែករបស់និច គឺជាការឈឺចាប់របស់លោកបង😔​ លោកបងគួរតែមានសតិស្មារតីល្អជាងនេះ។ វីឌីអូទាំងនេះ លោកបងរក្សាទុកដើម្បីរំលឹកខ្លួនឯង កុំឱ្យធ្វើខុសចំពោះអ្នកផ្សេងទៀត។ សង្ឃឹមថា និច និងលើកលែងទោសឱ្យលោកបងផងណា💝។"
+            </p>
+            <div class="mt-4 text-right">
+                <span class="text-orange-600 font-semibold">— ពីលោកបង</span>
+            </div>
+        </div>
+
+        <!-- Video Gallery Area -->
+        <div class="space-y-10">
+            <h2 class="text-center text-gray-400 text-xs tracking-widest uppercase font-bold">Memories for Nich</h2>
+
+            <!-- Video 1 -->
+            <div class="video-container">
+                <video controls playsinline preload="metadata">
+                    <source src="IMG_2877.MP4" type="video/mp4">
+                </video>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-container">
+                <video controls playsinline preload="metadata">
+                    <source src="IMG_2876.MP4" type="video/mp4">
+                </video>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-container border-2 border-orange-200">
+                <video controls playsinline preload="metadata">
+                    <source src="IMG_2870.MP4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center pb-10">
+            <div class="h-px w-20 bg-orange-200 mx-auto mb-6"></div>
+            <p class="text-gray-400 text-xs">រក្សាទុកជាការចងចាំ និងការឈឺចាប់</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const videos = document.querySelectorAll('video');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        entry.target.pause();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            videos.forEach(video => observer.observe(video));
+        });
+    </script>
+</body>
+</html>
